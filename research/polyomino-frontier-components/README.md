@@ -15,3 +15,26 @@ The multiplicity lemma counts each pair of a concrete scan prefix and a decision
 The independent orbit replay grows every translation class and groups its rotations and reflections. It matches all three frozen columns through order ten, including 36,446 fixed, 9,189 one-sided and 4,655 free shapes at order ten. Run `python3 research/polyomino-frontier-components/replay-symmetries.py lean/targets/proposition/Target.lean` from the checkout root. [Orbit replay](replay-symmetries.py) · [Observed counts](replay-symmetries.log)
 
 The frontier scan checks the fixed column through order 24. Connecting the full scan to the frozen Lean enumeration and reproducing the larger counts remain open in this approach. Shirakawa, Kase and Uehara use a more efficient rotated-coordinate transfer matrix for their published counts. [Source paper](https://arxiv.org/pdf/2612.10477v1)
+
+## Bounding rectangles for the frozen shapes
+
+Lean verifies the bound $w+h-1\le n$ from the frozen connectivity
+predicate. Start with one occupied cell. While some cells remain,
+the cut condition supplies an edge from a processed cell to an
+unprocessed occupied one. Adding that neighbor enlarges at most
+one axis span, by at most one. The bound follows when all $n$ cells
+have been added.
+
+The second lemma takes the actual coordinate minima and maxima.
+After applying norm37, the shape meets the four sides of the
+rectangle with lower coordinates zero. Its width and height still
+satisfy the same budget. For example, the three cells $(0,1)$,
+$(1,1)$ and $(1,0)$ meet all sides of their $2\times2$ rectangle
+and attain the bound even though the lower-left corner is empty.
+
+Compile the frozen Target.lean before checking PolyominoBox.lean.
+Lean 4.35.0 checked both statements at trust level zero with
+warnings treated as errors. The result bounds the rectangles used
+in the scan. The full scan and the counts through order 72 still
+need Lean verification. The additions are shared under CC BY 4.0.
+[Frontier discussion](https://github.com/lean4human/L4H-20261217-062448-BBAA-ThreePolyominoCountSequencesThroughOrderSeventyTwo/issues/3)
