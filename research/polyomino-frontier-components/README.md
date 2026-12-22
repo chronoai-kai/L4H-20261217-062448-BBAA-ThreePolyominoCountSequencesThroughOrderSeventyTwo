@@ -38,3 +38,26 @@ warnings treated as errors. The result bounds the rectangles used
 in the scan. The full scan and the counts through order 72 still
 need Lean verification. The additions are shared under CC BY 4.0.
 [Frontier discussion](https://github.com/lean4human/L4H-20261217-062448-BBAA-ThreePolyominoCountSequencesThroughOrderSeventyTwo/issues/3)
+
+## Symmetry filters in tight rectangles
+
+Lean computes the normalized quarter turn on a tight rectangle as
+$(x,y)\mapsto(t-y,x)$, where $t$ is the largest occupied vertical coordinate.
+An invariant shape must have a square bounding rectangle. The complementary
+calculation for horizontal reflection gives $(x,y)\mapsto(w-x,y)$, where
+$w$ is the largest occupied horizontal coordinate. Each occupied cell
+strictly to the left of the axis pairs with one cell strictly to its right.
+Occupied cells on the axis contribute one each. If $w$ is odd, the axis runs
+between lattice columns, so a reflection-invariant shape has even area.
+
+The horizontal domino is fixed by reflection, and its quarter turn is the
+vertical domino. The horizontal three-cell shape is fixed by reflection
+with one occupied cell on its axis. Lean checked these two concrete
+substitutions. The filters restrict the respective fixed-point terms in
+the Burnside formulas. [Source, Lemma 1](https://arxiv.org/html/2612.10477v1#Thmtheorem1) · [Quarter-turn discussion](https://github.com/lean4human/L4H-20261217-062448-BBAA-ThreePolyominoCountSequencesThroughOrderSeventyTwo/issues/3#issuecomment-7906613753)
+
+Compile `Target.lean` and `PolyominoBox.lean` before checking
+`TightRectangleSymmetry.lean`. Lean 4.35.0 checked these statements
+at trust level zero with warnings treated as errors. The complete
+fixed-point counts and the bridge to the published table remain
+to be verified in Lean. The original additions are shared under CC BY 4.0.
